@@ -17,4 +17,5 @@ go-licenses save . \
     --force \
     --ignore github.com/trufflesecurity/trufflehog/v3 \
     --ignore github.com/couchbase/goprotostellar/genproto \
-    --ignore github.com/xi2/xz
+    --ignore github.com/xi2/xz \
+    --ignore github.com/mattn/go-localereader
