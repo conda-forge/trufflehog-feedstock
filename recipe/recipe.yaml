@@ -11,8 +11,18 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 5cf1bee631053886f1c7d31efcbd589a211e3f2a0563a7094b0de478427ba743
+  - url: https://github.com/trufflesecurity/trufflehog/archive/refs/tags/v${{ version }}.tar.gz
+    sha256: 5cf1bee631053886f1c7d31efcbd589a211e3f2a0563a7094b0de478427ba743
+  # These dependencies ship without a LICENSE file in the tagged versions that
+  # trufflehog uses; it was added upstream later, under the same terms.
+  # couchbase/goprotostellar v1.0.2 (Apache-2.0)
+  - url: https://raw.githubusercontent.com/couchbase/goprotostellar/483c205e2a546f1adda46ccb98beac6d1624ae06/LICENSE
+    sha256: fdd8e8d03ad5a6d0959807bbac4d44690c115b4df058b7d7d6c0fa79a63e0ba5
+    file_name: goprotostellar-LICENSE
+  # mattn/go-localereader v0.0.1 (MIT)
+  - url: https://raw.githubusercontent.com/mattn/go-localereader/6bae6c923850ab5e0da9f36f69811ffe17064228/LICENSE
+    sha256: dceede03550621e65ec7b79fcba87cf6dbb9d31132a8ae71a8fe8ceec0af7da3
+    file_name: go-localereader-LICENSE
 
 build:
   number: 0
