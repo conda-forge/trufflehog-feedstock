@@ -1,29 +1,21 @@
-@echo off
-setlocal
+@echo on
+set CGO_ENABLED=0
+set GOTOOLCHAIN=local
 
-cd /d "%SRC_DIR%"
+go build -v -trimpath -o "%LIBRARY_BIN%\trufflehog.exe" -ldflags="-s -w -X github.com/trufflesecurity/trufflehog/v3/pkg/version.BuildVersion=%PKG_VERSION%" .
+if errorlevel 1 exit 1
 
-if exist "%SRC_DIR%\library_licenses" rmdir /s /q "%SRC_DIR%\library_licenses"
-mkdir "%SRC_DIR%\library_licenses"
+rem See build.sh for why these modules are ignored and added by hand.
+go-licenses save . --save_path=library_licenses --ignore github.com/trufflesecurity/trufflehog/v3 --ignore github.com/xi2/xz --ignore github.com/couchbase/goprotostellar --ignore github.com/mattn/go-localereader
+if errorlevel 1 exit 1
 
-if not exist "%LIBRARY_BIN%" mkdir "%LIBRARY_BIN%"
-
-call go build -trimpath -ldflags "%GO_LDFLAGS%" -o "%LIBRARY_BIN%\trufflehog.exe" .
-if errorlevel 1 exit /b 1
-
-call go-licenses save . --save_path "%SRC_DIR%\library_licenses" --force --ignore github.com/trufflesecurity/trufflehog/v3 --ignore github.com/couchbase/goprotostellar/genproto --ignore github.com/xi2/xz --ignore github.com/mattn/go-localereader
-if errorlevel 1 exit /b 1
-
-rem go-licenses can't classify these, so ship their licenses explicitly:
-rem xi2/xz is public domain; goprotostellar and go-localereader have no LICENSE
-rem in the tagged versions used (pinned copies come in as extra sources).
-set "LIC=%SRC_DIR%\library_licenses\github.com"
-for /f "delims=" %%i in ('go list -m -f "{{.Dir}}" github.com/xi2/xz') do set "XZ_DIR=%%i"
-if not defined XZ_DIR exit /b 1
-mkdir "%LIC%\xi2\xz" "%LIC%\couchbase\goprotostellar" "%LIC%\mattn\go-localereader"
-copy /y "%XZ_DIR%\LICENSE" "%LIC%\xi2\xz\LICENSE"
-if errorlevel 1 exit /b 1
-copy /y "%SRC_DIR%\goprotostellar-LICENSE" "%LIC%\couchbase\goprotostellar\LICENSE"
-if errorlevel 1 exit /b 1
-copy /y "%SRC_DIR%\go-localereader-LICENSE" "%LIC%\mattn\go-localereader\LICENSE"
-if errorlevel 1 exit /b 1
+for /f "delims=" %%i in ('go list -m -f "{{.Dir}}" github.com/xi2/xz') do set XZ_DIR=%%i
+mkdir library_licenses\github.com\xi2\xz
+copy "%XZ_DIR%\LICENSE" library_licenses\github.com\xi2\xz\
+if errorlevel 1 exit 1
+mkdir library_licenses\github.com\couchbase\goprotostellar
+copy goprotostellar-LICENSE library_licenses\github.com\couchbase\goprotostellar\LICENSE
+if errorlevel 1 exit 1
+mkdir library_licenses\github.com\mattn\go-localereader
+copy go-localereader-LICENSE library_licenses\github.com\mattn\go-localereader\LICENSE
+if errorlevel 1 exit 1

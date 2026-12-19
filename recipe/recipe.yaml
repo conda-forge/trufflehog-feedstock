@@ -3,8 +3,6 @@ schema_version: 1
 
 context:
   version: "3.100.2"
-  go_mod: github.com/trufflesecurity/trufflehog/v3
-  ldflags: "-s -w -X ${{ go_mod }}/pkg/version.BuildVersion=${{ version }}"
 
 package:
   name: trufflehog
@@ -26,38 +24,30 @@ source:
 
 build:
   number: 0
-  script:
-    env:
-      CGO_ENABLED: "0"
-      GOTOOLCHAIN: local
-      GO_LDFLAGS: ${{ ldflags }}
-    content:
-      - if: unix
-        then: bash "${RECIPE_DIR}/build.sh"
-        else: call "%RECIPE_DIR%\build.bat"
 
 requirements:
   build:
-    - ${{ compiler("go-nocgo") }}
+    - ${{ compiler('go-nocgo') }}
     - go-licenses
 
 tests:
   - script:
       - trufflehog --version
       - trufflehog --help
-  - package_contents:
-      bin:
-        - trufflehog
 
 about:
-  summary: Find leaked credentials in git, filesystems, S3, and other sources
+  summary: Find, verify, and analyze leaked credentials
+  description: |
+    TruffleHog discovers credentials in git repositories, filesystems, cloud
+    storage, chat tools and more, classifies them across 800+ detector types,
+    and verifies whether they are live.
   license: AGPL-3.0-only
   license_file:
     - LICENSE
     - library_licenses/
   homepage: https://github.com/trufflesecurity/trufflehog
   repository: https://github.com/trufflesecurity/trufflehog
-  documentation: https://github.com/trufflesecurity/trufflehog#readme
+  documentation: https://docs.trufflesecurity.com/
 
 extra:
   recipe-maintainers:
