@@ -3,22 +3,69 @@ About trufflehog-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/trufflehog-feedstock/blob/main/LICENSE.txt)
 
-Home: https://github.com/dxa4481/truffleHog
+Home: https://github.com/trufflesecurity/trufflehog
 
-Package license: AGPL-3.0-or-later
+Package license: AGPL-3.0-only
 
-Summary: Searches through git repositories for high entropy strings, digging deep into commit history.
+Summary: Find, verify, and analyze leaked credentials
+
+Development: https://github.com/trufflesecurity/trufflehog
+
+Documentation: https://docs.trufflesecurity.com/
+
+TruffleHog discovers credentials in git repositories, filesystems, cloud
+storage, chat tools and more, classifies them across 800+ detector types,
+and verifies whether they are live.
 
 Current build status
 ====================
 
 
 <table><tr>
-    <td>All platforms:</td>
+    <td>GitHub Actions</td>
     <td>
       <a href="https://github.com/conda-forge/trufflehog-feedstock/actions/workflows/conda-build.yml">
         <img src="https://github.com/conda-forge/trufflehog-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
+    </td>
+  </tr>
+    
+  <tr>
+    <td>Azure</td>
+    <td>
+      <details>
+        <summary>
+          <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=17984&branchName=main">
+            <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/trufflehog-feedstock?branchName=main">
+          </a>
+        </summary>
+        <table>
+          <thead><tr><th>Variant</th><th>Status</th></tr></thead>
+          <tbody><tr>
+              <td>linux_aarch64</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=17984&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/trufflehog-feedstock?branchName=main&jobName=linux&configuration=linux%20linux_aarch64_" alt="variant">
+                </a>
+              </td>
+            </tr><tr>
+              <td>osx_64</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=17984&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/trufflehog-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_64_" alt="variant">
+                </a>
+              </td>
+            </tr><tr>
+              <td>osx_arm64</td>
+              <td>
+                <a href="https://dev.azure.com/conda-forge/feedstock-builds/_build/latest?definitionId=17984&branchName=main">
+                  <img src="https://dev.azure.com/conda-forge/feedstock-builds/_apis/build/status/trufflehog-feedstock?branchName=main&jobName=osx&configuration=osx%20osx_arm64_" alt="variant">
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
     </td>
   </tr>
 </table>
@@ -188,5 +235,6 @@ Feedstock Maintainers
 =====================
 
 * [@cshaley](https://github.com/cshaley/)
+* [@jsmolic](https://github.com/jsmolic/)
 * [@rxm7706](https://github.com/rxm7706/)
 
