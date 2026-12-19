@@ -7,11 +7,15 @@ Home: https://github.com/trufflesecurity/trufflehog
 
 Package license: AGPL-3.0-only
 
-Summary: Find leaked credentials in git, filesystems, S3, and other sources
+Summary: Find, verify, and analyze leaked credentials
 
 Development: https://github.com/trufflesecurity/trufflehog
 
-Documentation: https://github.com/trufflesecurity/trufflehog#readme
+Documentation: https://docs.trufflesecurity.com/
+
+TruffleHog discovers credentials in git repositories, filesystems, cloud
+storage, chat tools and more, classifies them across 800+ detector types,
+and verifies whether they are live.
 
 Current build status
 ====================
